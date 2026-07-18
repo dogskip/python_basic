@@ -1,3 +1,6 @@
+from datetime import date
+
+
 # 1. 비밀번호 유효성 검사
 def validate_password(password):
     if len(password) < 8:
@@ -15,7 +18,9 @@ def validate_password(password):
 
 # 2. 계절 판별 프로그램
 def get_season(month, day):
-    if not (1 <= month <= 12 and 1 <= day <= 31):
+    try:
+        date(2000, month, day)
+    except (TypeError, ValueError):
         return "잘못된 날짜입니다."
     
     if (month == 3 and day >= 21) or (month == 4) or (month == 5) or (month == 6 and day < 21):
